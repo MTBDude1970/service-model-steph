@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyplexAI — Service Model</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #1A2F4B;
+    --navy-light: #2a4a6b;
+    --accent: #E8913A;
+    --accent-warm: #f0a050;
+    --surface: #FAF8F5;
+    --white: #ffffff;
+    --text: #2c2c2c;
+    --text-light: #6b6b6b;
+    --border: #e2ddd5;
+    --success: #3a8a5c;
+  }
+
+  body {
+    font-family: 'Source Sans 3', system-ui, sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ---- HEADER ---- */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: white;
+    padding: 40px 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(232,145,58,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .header-brand {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .header-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .header-subtitle {
+    font-size: 16px;
+    opacity: 0.75;
+    max-width: 500px;
+  }
+
+  /* ---- FUNNEL SECTION ---- */
+  .funnel-section {
+    padding: 40px 48px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  /* ---- LAYER CARDS ---- */
+  .layers {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+  }
+
+  /* connector line */
+  .layers::before {
+    content: '';
+    position: absolute;
+    left: 36px;
+    top: 72px;
+    bottom: 72px;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--accent), var(--navy-light));
+    border-radius: 3px;
+    z-index: 0;
+  }
+
+  .layer-card {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 24px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .layer-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .layer-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 22px;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  }
+
+  .layer-tag {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .layer-body {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    transition: border-color 0.2s ease;
+  }
+
+  .layer-body:hover {
+    border-color: var(--accent);
+  }
+
+  .layer-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .layer-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 22px;
+    color: var(--navy);
+  }
+
+  .layer-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(232,145,58,0.1);
+    padding: 4px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .layer-desc {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .layer-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .detail-chip {
+    font-size: 13px;
+    padding: 5px 14px;
+    background: var(--surface);
+    border-radius: 8px;
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  .layer-arrow {
+    text-align: center;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 4px 0 0 96px;
+    opacity: 0.7;
+  }
+
+  /* Color coding for each layer */
+  .layer-1 .layer-number { background: linear-gradient(135deg, var(--accent), var(--accent-warm)); }
+  .layer-2 .layer-number { background: linear-gradient(135deg, #c47a2e, var(--accent)); }
+  .layer-3 .layer-number { background: linear-gradient(135deg, var(--navy-light), #4a7a9a); }
+  .layer-4 .layer-number { background: linear-gradient(135deg, var(--navy), var(--navy-light)); }
+
+  /* ---- PLATFORM BAR ---- */
+  .platform-bar {
+    margin: 36px 0 0;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: 14px;
+    padding: 24px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: white;
+  }
+
+  .platform-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+  }
+
+  .platform-content { flex: 1; }
+
+  .platform-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .platform-desc {
+    font-size: 14px;
+    opacity: 0.75;
+    line-height: 1.5;
+  }
+
+  .platform-badge {
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ---- STEPH FIT SECTION ---- */
+  .fit-section {
+    padding: 0 48px 48px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .fit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .fit-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 24px 26px;
+    border: 1px solid var(--border);
+  }
+
+  .fit-card-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .fit-card-label.steph { color: var(--success); }
+  .fit-card-label.cyplex { color: var(--accent); }
+
+  .fit-card-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .fit-card-text {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    text-align: center;
+    padding: 20px 48px 32px;
+    font-size: 12px;
+    color: var(--text-light);
+    opacity: 0.5;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    .header, .funnel-section, .fit-section { padding-left: 24px; padding-right: 24px; }
+    .fit-grid { grid-template-columns: 1fr; }
+    .layer-card { grid-template-columns: 56px 1fr; gap: 16px; }
+    .layers::before { left: 28px; }
+    .layer-arrow { padding-left: 72px; }
+    .layer-number { width: 40px; height: 40px; font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-brand">CyplexAI</div>
+    <div class="header-title">Client Journey &amp; Service Model</div>
+    <div class="header-subtitle">How we move companies from curious to capable, one stage at a time.</div>
+  </div>
+
+  <div class="funnel-section">
+    <div class="section-label">The Four Layers</div>
+
+    <div class="layers">
+
+      <!-- Layer 1 -->
+      <div class="layer-card layer-1">
+        <div class="layer-marker">
+          <div class="layer-number">1</div>
+          <div class="layer-tag">Entry<br>Point</div>
+        </div>
+        <div class="layer-body">
+          <div class="layer-header">
+            <div class="layer-title">AI Readiness Assessment</div>
+            <div class="layer-price">$1,500 &ndash; $3,500</div>
+          </div>
+          <div class="layer-desc">
+            A paid diagnostic that evaluates where a company actually stands with AI: current capabilities, real needs, risks, and the highest-impact starting points. The client walks away with a clear roadmap, not a sales pitch.
+          </div>
+          <div class="layer-details">
+            <span class="detail-chip">Stakeholder interviews</span>
+            <span class="detail-chip">Workflow mapping</span>
+            <span class="detail-chip">Custom roadmap</span>
+            <span class="detail-chip">Risk assessment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer-arrow">&#9660;&ensp;Converts to&ensp;&#9660;</div>
+
+      <!-- Layer 2 -->
+      <div class="layer-card layer-2">
+        <div class="layer-marker">
+          <div class="layer-number">2</div>
+          <div class="layer-tag">Activation</div>
+        </div>
+        <div class="layer-body">
+          <div class="layer-header">
+            <div class="layer-title">Workshops &amp; Team Experiences</div>
+            <div class="layer-price">$10K &ndash; $25K</div>
+          </div>
+          <div class="layer-desc">
+            Hands-on sessions where teams actually use AI together. Includes AI team building experiences, prompt labs, and department-specific use-case workshops. Leadership sees engagement and lightbulb moments happen in real time.
+          </div>
+          <div class="layer-details">
+            <span class="detail-chip">AI team building</span>
+            <span class="detail-chip">Prompt workshops</span>
+            <span class="detail-chip">Use-case mapping</span>
+            <span class="detail-chip">Live facilitation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer-arrow">&#9660;&ensp;Deepens into&ensp;&#9660;</div>
+
+      <!-- Layer 3 -->
+      <div class="layer-card layer-3">
+        <div class="layer-marker">
+          <div class="layer-number">3</div>
+          <div class="layer-tag">Integration</div>
+        </div>
+        <div class="layer-body">
+          <div class="layer-header">
+            <div class="layer-title">30/60/90 AI Integration</div>
+            <div class="layer-price">Scoped per engagement</div>
+          </div>
+          <div class="layer-desc">
+            Structured onboarding that embeds AI into daily operations. Department by department, workflow by workflow. Includes coaching, check-ins, and measurable milestones so adoption doesn't fade after the first week.
+          </div>
+          <div class="layer-details">
+            <span class="detail-chip">Department rollouts</span>
+            <span class="detail-chip">Coaching cycles</span>
+            <span class="detail-chip">Progress milestones</span>
+            <span class="detail-chip">Change management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer-arrow">&#9660;&ensp;Sustains as&ensp;&#9660;</div>
+
+      <!-- Layer 4 -->
+      <div class="layer-card layer-4">
+        <div class="layer-marker">
+          <div class="layer-number">4</div>
+          <div class="layer-tag">Recurring<br>Revenue</div>
+        </div>
+        <div class="layer-body">
+          <div class="layer-header">
+            <div class="layer-title">Advisory Retainer</div>
+            <div class="layer-price">Monthly recurring</div>
+          </div>
+          <div class="layer-desc">
+            Ongoing strategic partnership. We stay embedded as the company's AI advisor: new tool evaluation, emerging use cases, governance updates, and continued team development. The relationship that keeps delivering value.
+          </div>
+          <div class="layer-details">
+            <span class="detail-chip">Monthly strategy calls</span>
+            <span class="detail-chip">Tool evaluations</span>
+            <span class="detail-chip">Governance updates</span>
+            <span class="detail-chip">Team development</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Platform bar -->
+    <div class="platform-bar">
+      <div class="platform-icon">&#128218;</div>
+      <div class="platform-content">
+        <div class="platform-title">LearnWorlds Platform</div>
+        <div class="platform-desc">Self-paced courses, client community, and on-demand resources that run alongside every layer. Clients get continued access as a subscription, creating a learning ecosystem that supports adoption long after live sessions end.</div>
+      </div>
+      <div class="platform-badge">All Layers</div>
+    </div>
+  </div>
+
+  <!-- Team Strengths -->
+  <div class="fit-section">
+    <div class="section-label">The Team: Perceived Strengths</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:40px;">
+
+      <!-- Dave -->
+      <div style="background:var(--white); border-radius:14px; padding:26px 24px; border:1px solid var(--border); border-top:4px solid var(--accent);">
+        <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; color:var(--accent); margin-bottom:6px;">Co-Founder</div>
+        <div style="font-family:'DM Serif Display',Georgia,serif; font-size:20px; color:var(--navy); margin-bottom:14px;">Dave</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">AI Curriculum &amp; Learning Design</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Instructional architecture, proprietary frameworks, course development, assessment design</span>
+          </div>
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Experiential Learning &amp; Facilitation</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Activity design, gamification, prompt challenges, live workshop delivery, corporate team building, outdoor experiential programming</span>
+          </div>
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Product &amp; Technology</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">AI tool fluency, custom builds (course engine, CRM, tools), rapid prototyping with AI</span>
+          </div>
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Creative Direction &amp; Sales</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Brand narrative, visual design, pitch development, client-facing demos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jeff -->
+      <div style="background:var(--white); border-radius:14px; padding:26px 24px; border:1px solid var(--border); border-top:4px solid var(--navy);">
+        <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; color:var(--navy-light); margin-bottom:6px;">Co-Founder</div>
+        <div style="font-family:'DM Serif Display',Georgia,serif; font-size:20px; color:var(--navy); margin-bottom:14px;">Jeff</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Financial Strategy &amp; Operations</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Pricing, deal structure, cash management, financial modeling, operational discipline</span>
+          </div>
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Business Development</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Decades of building, growing, and selling businesses. Unconventional deal sourcing and relationship leverage</span>
+          </div>
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Risk &amp; Governance</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Contract structure, partnership terms, IP protection, decision-making guardrails</span>
+          </div>
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Investor &amp; Stakeholder Lens</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Evaluates every move through scalability, sustainability, and exit potential</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stephanie -->
+      <div style="background:var(--white); border-radius:14px; padding:26px 24px; border:1px solid var(--border); border-top:4px solid var(--success);">
+        <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; color:var(--success); margin-bottom:6px;">Exploring Collaboration</div>
+        <div style="font-family:'DM Serif Display',Georgia,serif; font-size:20px; color:var(--navy); margin-bottom:14px;">Stephanie</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Facilitation &amp; Group Engagement</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Interactive speaker, group coaching, workshop delivery, making complex ideas accessible and personal</span>
+          </div>
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Corporate Wellness Relationships</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Established HR contacts, wellness coordinators, and corporate clients in Philly/Wilmington who already trust her</span>
+          </div>
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Human-Centered Translation</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Bridges the gap between technical AI concepts and real human experience. Addresses fear, builds confidence, creates safety</span>
+          </div>
+          <div style="font-size:14px; color:var(--text); padding:8px 14px; background:var(--surface); border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--navy);">Entrepreneurial Experience</strong><br>
+            <span style="color:var(--text-light); font-size:13px;">Three brands under one umbrella since 2017. Product management, curriculum development, app creation, retreat logistics</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Where Partnership Creates Value -->
+  <div class="fit-section" style="padding-top:0;">
+    <div class="section-label">Where the Partnership Creates Value</div>
+    <div class="fit-grid">
+      <div class="fit-card">
+        <div class="fit-card-label steph">Stephanie Brings</div>
+        <div class="fit-card-title">Relationships &amp; Facilitation</div>
+        <div class="fit-card-text">Existing corporate wellness clients, HR contacts, trusted facilitator credibility, group coaching expertise, and a warm audience already investing in their people.</div>
+      </div>
+      <div class="fit-card">
+        <div class="fit-card-label cyplex">CyplexAI Brings</div>
+        <div class="fit-card-title">AI Methodology &amp; Curriculum</div>
+        <div class="fit-card-text">Proprietary frameworks (TASK, Prompt Ladder, Five-Stage Methodology), instructional design architecture, course engine, gamified content, and measurement tools.</div>
+      </div>
+      <div class="fit-card">
+        <div class="fit-card-label steph">Pilot Opportunity</div>
+        <div class="fit-card-title">Co-Delivered AI Team Experience</div>
+        <div class="fit-card-text">One session with one of Stephanie's existing clients. Low risk, fixed scope. We test how our skills complement, see how the audience responds, and decide together if this has legs.</div>
+      </div>
+      <div class="fit-card">
+        <div class="fit-card-label cyplex">Bigger Picture</div>
+        <div class="fit-card-title">Repeatable Vertical Model</div>
+        <div class="fit-card-text">If the pilot works, the playbook scales: domain expert + CyplexAI methodology = new vertical. Corporate wellness becomes the proof case for how we grow.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">CyplexAI &mdash; Think WITH AI &ensp;|&ensp; Internal Discussion Document</div>
+
+</body>
+</html>
